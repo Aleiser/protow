@@ -8,3 +8,19 @@ borderColor = "#DCE7DF"
 showWidgetBorder = true
 baseRadius = "0.5rem"
 paddingTop = "1rem"
+
+[theme.light]
+primaryColor = "#2D6A4F"
+backgroundColor = "#F7F9F7"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1B4332"
+borderColor = "#DCE7DF"
+showWidgetBorder = true
+
+[theme.dark]
+primaryColor = "#74C69D"
+backgroundColor = "#0F1712"
+secondaryBackgroundColor = "#17261D"
+textColor = "#EAF5EE"
+borderColor = "#355843"
+showWidgetBorder = true
