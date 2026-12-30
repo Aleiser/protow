@@ -163,6 +163,8 @@ if fixtures:
                     if source_xg_available:
                         home_xg = (float(home_form["avg_xg"]) + float(away_form["avg_xga"])) / 2
                         away_xg = (float(away_form["avg_xg"]) + float(home_form["avg_xga"])) / 2
+                        home_xga = float(home_form["avg_xga"])
+                        away_xga = float(away_form["avg_xga"])
                         result = predict(home_xg, away_xg)
                         model_label = "Saved source xG blend"
                         xg_label = "Saved source xG"
@@ -176,6 +178,8 @@ if fixtures:
                         xg_label = "Projected goals (goals-based proxy)"
                         home_xg = float(result["expected_home_goals"])
                         away_xg = float(result["expected_away_goals"])
+                        home_xga = float(result["home_goals_against"])
+                        away_xga = float(result["away_goals_against"])
 
                     a, b, c = st.columns(3)
                     a.metric("Most likely score", result["most_likely_score"])
@@ -187,11 +191,11 @@ if fixtures:
                     f.metric("Away win", f'{result["away_win"]:.1%}')
                     g, h, i, j = st.columns(4)
                     g.metric("Home xG", f"{home_xg:.2f}")
-                    h.metric("Home xGA", f"{away_xg:.2f}")
+                    h.metric("Home xGA", f"{home_xga:.2f}")
                     i.metric("Away xG", f"{away_xg:.2f}")
-                    j.metric("Away xGA", f"{home_xg:.2f}")
+                    j.metric("Away xGA", f"{away_xga:.2f}")
                     st.caption(f"Model: {model_label}. Expected goals are recalculated from last-five team form.")
-                    st.caption(f"{xg_label}. xGA is the opponent's projected attacking rate.")
+                    st.caption(f"{xg_label}. xGA shows each team's own average conceded xG; in goals-only mode it shows average goals conceded.")
 
                     st.subheader("Model-supported lines")
                     st.caption("Compare model probabilities with fair odds. This is a research tool, not a guarantee or personalized betting advice.")
