@@ -98,25 +98,25 @@ def fair_decimal_odds(probability: float) -> float:
 
 
 def rank_betting_lines(result: dict, home_team: str, away_team: str) -> list[dict]:
-    """Rank model markets for comparison; no bookmaker prices are assumed."""
+    """Rank model markets by probability for a compact betting shortlist."""
     markets = [
-        (f"{home_team} win", result["home_win"]),
-        ("Draw", result["draw"]),
-        (f"{away_team} win", result["away_win"]),
-        ("Over 1.5 goals", result["over_1_5"]),
-        ("Under 1.5 goals", result["under_1_5"]),
-        ("Over 2.5 goals", result["over_2_5"]),
-        ("Under 2.5 goals", result["under_2_5"]),
-        ("Over 3.5 goals", result["over_3_5"]),
+        (f"{home_team} win or draw", result["home_win"] + result["draw"]),
+        (f"{away_team} win or draw", result["away_win"] + result["draw"]),
         ("Under 3.5 goals", result["under_3_5"]),
+        ("Under 2.5 goals", result["under_2_5"]),
+        ("Over 1.5 goals", result["over_1_5"]),
         ("BTTS - Yes", result["btts"]),
+        (f"{home_team} win", result["home_win"]),
+        (f"{away_team} win", result["away_win"]),
+        ("Draw", result["draw"]),
+        ("Over 2.5 goals", result["over_2_5"]),
         ("BTTS - No", result["btts_no"]),
+        ("Over 3.5 goals", result["over_3_5"]),
     ]
     ranked = [
         {
             "Market": name,
             "Model probability": probability,
-            "Fair decimal odds": fair_decimal_odds(probability),
         }
         for name, probability in markets
     ]
