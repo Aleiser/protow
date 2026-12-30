@@ -1,4 +1,4 @@
-# Football Intelligence
+# Protow Football Intelligence
 
 A local football research dashboard built with FastAPI, Streamlit, Polars, and SQLite. It discovers fixtures from ESPN or FotMob, stores completed match results and any returned statistics, summarizes recent team form, and exposes an independent Poisson goal model.
 

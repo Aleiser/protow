@@ -21,11 +21,11 @@ from app.storage import count_matches, get_match, list_matches, save_match
 
 API = os.getenv("FOOTBALL_API_URL", "").rstrip("/")
 st.set_page_config(
-    page_title="Football Intelligence",
+    page_title="Protow Football Intelligence",
     page_icon=":material/sports_soccer:",
     layout="wide",
 )
-st.title("Football Intelligence")
+st.title("Protow Football Intelligence")
 st.caption("Evidence-led fixture research · recent form · Poisson probability baselines")
 
 @st.cache_resource
