@@ -34,7 +34,7 @@ Without `FOOTBALL_API_URL`, the dashboard calls the local provider and SQLite mo
 
 ## Streamlit Community Cloud
 
-1. Create a GitHub repository and publish this `football-intelligence` folder as the repository root.
+1. Create a GitHub repository and publish this `pro` folder as the repository root.
 2. In Streamlit Community Cloud, select the repository and set the main file to `dashboard.py`.
 3. No FastAPI URL is required: when `FOOTBALL_API_URL` is unset, the dashboard uses the provider modules and an ephemeral SQLite database directly.
 
@@ -52,7 +52,7 @@ The Cloud service cannot reach a FastAPI server running only on your local compu
 
 ## Data and model limits
 
-ESPN's public scoreboard API is the default provider and does not require an API key. Coverage is limited to the configured leagues. Set `MATCH_PROVIDER=fotmob` to opt back into the FotMob provider, though FotMob may deny access depending on network and deployment restrictions. A 401/403 is reported as unavailable; neither client bypasses access controls. FotMob's endpoint is unofficial and may change.
+ESPN's public scoreboard API is the default provider and does not require an API key. Coverage includes the configured leagues: English Premier League and Championship, La Liga, Serie A, Bundesliga, Ligue 1, UEFA Champions League and Europa League, Major League Soccer, and Saudi Pro League. Set `MATCH_PROVIDER=fotmob` to use the FotMob feed, which may provide additional leagues including the Egyptian Premier League, though FotMob may deny access depending on network and deployment restrictions. A 401/403 is reported as unavailable; neither client bypasses access controls. FotMob's endpoint is unofficial and may change.
 
 Statistics such as corners, cards, and first-half values are retained by source label in saved match details when FotMob provides them; the app does not infer missing values. The form summary currently computes goals, xG/xGA, BTTS, and over 2.5 rates. Friendlies are excluded based on the stored competition name. More precise competition-type filtering requires reliable source metadata.
 

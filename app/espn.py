@@ -21,6 +21,7 @@ LEAGUES = {
     "uefa.champions": "UEFA Champions League",
     "uefa.europa": "UEFA Europa League",
     "usa.1": "Major League Soccer",
+    "ksa.1": "Saudi Pro League",
 }
 
 
@@ -32,7 +33,7 @@ class ESPNClient:
     def __init__(self, timeout: int = 20):
         self.session = requests.Session()
         self.session.headers.update({
-            "User-Agent": "FootballIntelligence/1.0",
+            "User-Agent": "Protow/1.0",
             "Accept": "application/json",
         })
         self.timeout = timeout

@@ -9,7 +9,7 @@ from app.normalization import extract_fixtures, extract_last_five, extract_match
 from app.analytics import predict
 from app.storage import count_matches, get_match, list_matches, save_match
 
-app = FastAPI(title="Football Intelligence API", version="1.0.0", description="Fixture discovery, match storage, team form, and baseline goal models.")
+app = FastAPI(title="Protow API", version="1.0.0", description="Fixture discovery, match storage, team form, and baseline goal models.")
 provider_name = os.getenv("MATCH_PROVIDER", "espn").strip().lower()
 client: MatchDataProvider = FotMobClient() if provider_name == "fotmob" else ESPNClient()
 
@@ -28,7 +28,7 @@ class MatchInput(BaseModel):
 
 @app.get("/")
 def root():
-    return {"name": "Football Intelligence", "status": "ready", "docs": "/docs"}
+    return {"name": "Protow", "status": "ready", "docs": "/docs"}
 
 @app.get("/health")
 def health():

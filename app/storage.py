@@ -9,7 +9,12 @@ from typing import Any
 
 
 def database_path() -> Path:
-    return Path(os.getenv("FOOTBALL_DB_PATH", "data/football.sqlite3"))
+    project_root = Path(__file__).resolve().parent.parent
+    configured_path = os.getenv("FOOTBALL_DB_PATH")
+    path = Path(configured_path) if configured_path else project_root / "data" / "football.sqlite3"
+    if not path.is_absolute():
+        path = project_root / path
+    return path
 
 
 def _connect() -> sqlite3.Connection:

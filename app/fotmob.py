@@ -11,7 +11,7 @@ from urllib3.util.retry import Retry
 BASE = os.getenv("FOTMOB_BASE_URL", "https://www.fotmob.com").rstrip("/")
 log = logging.getLogger(__name__)
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; FootballIntelligence/0.1)",
+    "User-Agent": "Mozilla/5.0 (compatible; Protow/0.1)",
     "Accept": "application/json, text/plain, */*",
     "Referer": "https://www.fotmob.com/",
 }
